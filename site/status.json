@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-29T06:33:20.205479+00:00",
+  "generated_utc": "2026-11-30T06:31:14.761530+00:00",
   "as_of": "2026-11-27",
   "lab": {
     "mode": "paper",
@@ -22,8 +22,8 @@
     "health": "ok"
   },
   "chain": {
-    "entry": 114,
+    "entry": 115,
     "day_hash": "16ac1c7e2c1563fc55cbd9ff3136a41ecb7ffae07851a4e8852ae8ae25c85edc",
-    "prev_hash": "e35626621845e8c5b69bdce11241a244044d26b818fec9c1b434b3202a1c07a1"
+    "prev_hash": "487a06f770575bc706489a3bdd799f7dd51002f0979b0aea35a011db3c684038"
   }
 }
