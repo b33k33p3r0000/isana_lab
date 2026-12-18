@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-17T06:35:10.163213+00:00",
-  "as_of": "2026-12-16",
+  "generated_utc": "2026-12-18T06:32:24.554769+00:00",
+  "as_of": "2026-12-17",
   "lab": {
     "mode": "paper",
     "banner": "PAPER — verifies costs/execution/ops, NOT edge"
   },
   "track_record": {
-    "since_inception_pct": -0.14,
-    "day_pct": -0.25,
-    "realized_vol_pct": 1.78,
+    "since_inception_pct": 0.03,
+    "day_pct": 0.18,
+    "realized_vol_pct": 1.81,
     "max_drawdown_pct": -1.83,
-    "current_drawdown_pct": -1.83,
+    "current_drawdown_pct": -1.66,
     "cost_drag_pct": 0.29
   },
   "looks_budget": {
@@ -22,8 +22,8 @@
     "health": "ok"
   },
   "chain": {
-    "entry": 132,
-    "day_hash": "98dc8939efeda4e269abe88ec8a2a877519725e360b98c4d322ddca1b08b2db9",
-    "prev_hash": "5d18486dd06f1521a4317097f9e4f77d92580ed151dfd14f9b9d6e16372f75f5"
+    "entry": 133,
+    "day_hash": "2439a8746a4b7c1309eb89febdb3110afdd2902e0216c10fa306482f98a31cb0",
+    "prev_hash": "1f89156a9ab973e34e7e75d1977bec71f64e0c9f30735f7f2812c882ffafc540"
   }
 }
