@@ -1,0 +1,17 @@
+# Local files that never belong in the published record.
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Tools
+.wrangler/
+node_modules/
+__pycache__/
+
+# macOS and editors
+.DS_Store
+*.swp
+*~
