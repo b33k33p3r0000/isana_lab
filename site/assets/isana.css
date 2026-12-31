@@ -774,36 +774,6 @@ details.sect.swap[open] + .swap-closed { display: none; }
 }
 .gl-row .i { display: inline-flex; align-items: center; gap: var(--sp-2); }
 .gl-row b  { color: var(--ink); font-weight: var(--fw-medium); }
-/* Section nav — one hairline, then the four sections. */
-.gl-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--sp-6);
-  margin-top: var(--sp-6);
-  padding: var(--sp-5) 0 var(--sp-2);
-  border-top: 1px solid var(--hairline);
-  font-family: var(--font-mono);
-  font-size: var(--fs-kicker);
-  letter-spacing: var(--tracking-kicker);
-  color: var(--ink-2);
-}
-/* One section: name + a dot+micro-label state line (contract §3, C1). */
-.gl-sect {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--sp-1);
-}
-.gl-sect .name  { color: var(--ink); letter-spacing: 0.16em; }
-.gl-sect .state {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  font-size: 9px;
-  letter-spacing: normal;
-  color: var(--ink-2);
-}
 
 /* The kujira-maku band lived here until BRAND_MANIFEST amendment 3
    (2026-08-12) retired it from every surface: the chrome now opens with the
@@ -1075,12 +1045,16 @@ a.link:focus-visible,
 .mast-toggle {
   font: inherit; letter-spacing: inherit; text-transform: inherit;
   background: none; border: none; border-bottom: 1px solid transparent;
-  padding: 0 0 1px; cursor: pointer; margin-top: var(--sp-2);
+  padding: 0 0 1px; cursor: pointer;
+  margin: 0;  /* the menu's next row: the column's gap is the only space (operator, 2026-12-30) */
 }
 .mast-toggle[hidden] { display: none; }
 /* Nested registers (entry cards, plate lists) align to the menu column. */
 .mast-indented { margin-left: var(--mast-indent); }
 @media (max-width: 640px) { .mast-indented { margin-left: 0; } }
+/* A phone gets half the rhythm, ½× below the masthead and 1× above the footer:
+   the full measure is most of its first screen (operator, 2026-12-30). */
+@media (max-width: 640px) { .mast { margin-bottom: calc(var(--logo-h) / 2); } }
 
 /* ── The daily plate (§6) — absolute N0, both polarities identical.
       The plate is a print/poster artifact, not a UI surface, so it uses
@@ -1110,9 +1084,13 @@ a.link:focus-visible,
   border-bottom: 1px solid var(--n0-ink);
   padding-bottom: var(--sp-3);
 }
-/* Legend block: [encoding line (posters) | logbook sentence (gate)] · stats
-   line · seed line. Provenance is
-   printed on the artifact itself, never on a certificate beside it. */
+.plate-top > :last-child { white-space: nowrap; }
+/* Without tracking, № and date share one line on a phone. Screen only: an A5 sheet is
+   this narrow too, and it has the room. */
+@media screen and (max-width: 480px) { .plate-top { letter-spacing: 0; } }
+/* Legend block. Poster: encoding line · stats line · seed line — provenance is
+   printed on the artifact itself, never on a certificate beside it. Gate: the
+   logbook sentence alone (operator, 2026-12-30). */
 .plate-legend {
   font-family: var(--font-mono);
   font-size: var(--fs-kicker);

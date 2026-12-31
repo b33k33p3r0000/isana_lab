@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four months, one verdict — The Tales of Isana</title>
+<link rel="stylesheet" href="../assets/isana.css">
+<link rel="icon" href="../assets/icons/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="The Tales of Isana" href="../feed.xml">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:var(--font-sans);font-size:var(--fs-body);line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--sp-6)}
+/* The one masthead state the DS does not own: a surface that has not shipped
+   is a dim row, never a dead link (`_NAV` entry with `None`). */
+.mast-menu .soon{color:var(--ink-3)}
+.seal-slot{position:relative;width:30px;height:30px;flex:none}
+/* Vermilion on document chrome (operator visual round 2026-08-08, manifest
+   §13 amendment): section kickers render in the accent's readable tier. Never
+   on data surfaces, never carrying P&L/status meaning. */
+.kicker{color:var(--vermilion-text)}
+/* Hint register (operator round 3): module explainers, captions and the
+   footer apparatus — quieter than body text, never competing with it. */
+.hint{font-size:13px;color:var(--ink-3);line-height:1.6}
+/* Footer (operator round 3): pushed well clear of the last module and set in
+   the hint register — legal apparatus, not reading matter.
+   E2 (addendum, 2026-08-12): the distance is TWO logos — `--logo-h` is the
+   isana_ds masthead block's universal measure (placard 120 + 8 + caption 16),
+   so the page's whole vertical rhythm has ONE source. E3: the air under the
+   hairline is the air a `.kicker-ruled` module head leaves under its rule
+   (`.sect>.kicker{margin-bottom:var(--sp-4)}` on The Ledger) — same air under
+   the rule as module heads, so the footer rule reads as part of one grammar. */
+.foot{border-top:1px solid var(--hairline);margin-top:calc(2 * var(--logo-h));
+  padding:var(--sp-4) 0 var(--sp-16);color:var(--ink-3)}
+@media (max-width:640px){.foot{margin-top:var(--logo-h)}}
+.stamp{font-family:var(--font-mono);font-size:var(--fs-kicker);text-transform:uppercase;
+  letter-spacing:var(--tracking-kicker);color:var(--ink-3)}
+.disclaimer{max-width:78ch;margin:var(--sp-4) 0}
+.colophon{font-family:var(--font-mono);font-size:var(--fs-kicker);color:var(--ink-3)}
+/* The 勇魚 lockup (manifest §13 amendment 2, 2026-08-09 · M7): the inline
+   wordmark lockup narrows to THE COLOPHON ONLY — the etymology surfaces where
+   the work is signed, beside the signature impression, never in navigation
+   chrome. Mincho, because it is the written word and not UI. */
+.jp-lockup{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font-size:13px;color:var(--ink-2);letter-spacing:0.06em}
+.foot-links{display:flex;gap:var(--sp-4);margin-top:var(--sp-5);align-items:center}
+.foot-links a{color:var(--ink-3);display:inline-flex}
+.foot-links a:hover,.foot-links a:focus-visible{color:var(--ink)}
+/* The colophon signature (manifest §5) — an inline slot, so the impression
+   can break the line the way a pressed stamp breaks a frame. */
+.colophon .seal-slot{display:inline-block;vertical-align:middle;margin-left:var(--sp-3)}
+
+.tales-kicker{margin:var(--sp-10) 0 var(--sp-3)}
+.tales h1{font-size:calc(var(--fs-tales) * 1.9);line-height:1.18;margin:0 0 var(--sp-4)}
+.tales-dek{font-family:var(--font-sans);font-size:var(--fs-body);color:var(--ink-2);
+  margin:0 0 var(--sp-8);padding-bottom:var(--sp-5);border-bottom:1px solid var(--hairline)}
+.tales p{margin:0 0 var(--sp-5)}
+.tales h2{font-size:calc(var(--fs-tales) * 1.25);margin:var(--sp-10) 0 var(--sp-3)}
+.tales blockquote{margin:var(--sp-6) 0;padding-left:var(--sp-5);
+  border-left:1px solid var(--hairline);color:var(--ink-2)}
+.tales code{font-family:var(--font-mono);font-size:var(--fs-data)}
+.tales pre{overflow-x:auto;border:1px solid var(--hairline);border-radius:var(--radius);
+  padding:var(--sp-4);font-size:var(--fs-data)}
+.tales hr{border:0;border-top:1px solid var(--hairline);margin:var(--sp-10) 0}
+/* Prose links spend the third accent slot (manifest §5), underlined always —
+   color assists the affordance, it never carries it alone (C1). */
+.tales a{color:var(--vermilion-text);text-decoration:underline;text-underline-offset:3px}
+.intro{margin:var(--sp-10) 0 var(--sp-8)}
+.intro .kicker{margin:0 0 var(--sp-3)}
+.intro p{max-width:74ch;margin:0}
+/* `margin-block`, never the `margin` shorthand: the register is
+   `mast-indented` (§8.9 — nested registers align to the menu column) and a
+   shorthand here would overwrite that margin-left, since this page CSS follows
+   isana.css in the cascade. The indent then vanishes with no error anywhere. */
+.register{list-style:none;margin-block:0;padding:0}
+.entry{padding:var(--sp-5) 0;border-top:1px solid var(--hairline)}
+.entry:first-child{border-top:0}
+.entry-date{font-family:var(--font-mono);font-size:var(--fs-kicker);
+  letter-spacing:var(--tracking-kicker);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.entry-title{font-family:var(--font-serif);font-size:calc(var(--fs-tales) * 1.5);
+  font-weight:var(--fw-semibold);margin:var(--sp-2) 0 0;text-wrap:balance}
+/* Underlined like the prose-link tier but in ink, not accent (operator ruling
+   2026-08-30): the register title is a link and says so at rest; hover/focus
+   answer with weight, the color stays the page's own. */
+.entry-title a{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.entry-title a:hover,.entry-title a:focus-visible{text-decoration-thickness:2px}
+.entry-dek{font-family:var(--font-serif);font-size:var(--fs-tales);color:var(--ink-2);
+  max-width:66ch;margin:var(--sp-2) 0 0}
+.register-empty{margin:var(--sp-10) 0;font-family:var(--font-mono);
+  font-size:var(--fs-data);color:var(--ink-2)}
+</style>
+<script>
+(function(){'use strict';
+var K='isana-theme',R=document.documentElement,M=['auto','light','dark'];
+function apply(v){if(v==='auto'){R.removeAttribute('data-theme');}else{R.setAttribute('data-theme',v);}}
+function read(){try{var v=localStorage.getItem(K);return M.indexOf(v)>0?v:'auto';}catch(e){return 'auto';}}
+var cur=read();apply(cur);
+function paint(b){b.textContent=cur.toUpperCase();b.setAttribute('aria-label','Theme: '+cur);}
+document.addEventListener('DOMContentLoaded',function(){
+var b=document.getElementById('theme-toggle');if(!b){return;}
+b.hidden=false;paint(b);
+b.addEventListener('click',function(){
+cur=M[(M.indexOf(cur)+1)%M.length];
+try{localStorage.setItem(K,cur);}catch(e){}
+apply(cur);paint(b);});});})();
+</script>
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="mast-mark lockup" href="../" aria-label="ISANA — the gate"><span class="placard" aria-hidden="true"><span>勇</span><span>魚</span></span><span class="lockup-caption">ISANA</span></a><nav class="mast-menu" aria-label="Sections"><a href="../ledger.html">LEDGER</a><span class="here" aria-current="page">TALES</span><a href="../graveyard.html">GRAVEYARD</a><a href="../archive/index.html">ARCHIVE</a><button type="button" id="theme-toggle" class="mast-toggle" hidden>AUTO</button></nav></header>
+<main>
+<article><p class="kicker tales-kicker kicker-ruled">THE TALES OF ISANA · № 003 · 2026-12-31</p>
+<div class="tales"><h1>Four months, one verdict</h1>
+<p class="tales-dek">What changed in the lab since the last entry, what broke, and what is still waiting.</p>
+<p>Since the last entry the lab has judged one strategy. Its record is sealed
+until 25 January 2027. The rest of the four months went into the instruments,
+because the instruments turned out to need it.</p>
+<p><strong>The engine.</strong> In September the lab attacked its own engine the way a hostile
+reviewer would. It confirmed 161 defects, six of them critical. One of the six
+would have let a strategy that had already failed go on to read its sealed
+data. In October the order of work changed: no new strategies until a machine
+can re-derive a verdict from the evidence behind it. Now it can. A verdict
+whose numbers do not come out the same the second time is refused.</p>
+<p><strong>The judge.</strong> In December the lab tested the test. It built 662,000 synthetic
+histories in which the right answer was known and ran the ladder on them. One
+kind of strategy always holds a position and changes it slowly. Of 4,500 such
+histories with a strong edge planted in them, the current ladder passed one. A
+judge that never says yes looks strict. It is not judging. A replacement is
+built and measured on the same histories. It is not yet in force.</p>
+<p><strong>The data.</strong> Every stored price history was audited. A strategy is now refused
+at filing if its history has gaps beyond a written limit, or if no exchange
+calendar says which days should be there.</p>
+<p><strong>The paper book.</strong> In November an expiring contract was replaced by the next
+one with nobody present, for the first time. Days earlier a run was missed
+because the network around the machine was down. The machine was fine, and the
+run was missed all the same. On 29 December the Ledger stood 0.16 % above its
+start. Paper verifies costs and operations, not edge, and more months do not
+change that.</p>
+<p><strong>The public record.</strong> The graveyard opened on 30 September and holds 14
+stones. The chain of daily hashes has an entry for every day since 8 August.
+The verifier checks it in a browser, or offline with plain Python.</p>
+<p><strong>What did not change.</strong> A claim is written down before its data is opened.
+Sealed data is read once. Paper is called paper.</p>
+<p><strong>What comes next.</strong> The new ladder comes into force first. Then strategies are
+filed again, one at a time. Each appears in the public repository first as a
+hash, and nothing is said about it until it has a verdict.</p>
+<p>Read another way, this site is a work sample: it shows how a question is
+framed, how the test is tested, and how the answer is recorded.</p>
+<p>One verdict in four months is a low count. A higher one, from a judge nobody
+had tested, would have been worth less. The record keeps the count and the
+reason.</p>
+</div></article>
+</main>
+<footer class="foot hint"><p class="stamp">Produced 2026-12-31</p><p class="disclaimer">ISANA is operated by a private individual. It is not an investment firm, is not registered with the ČNB or any other regulator, and nothing here is offered or sold. Nothing on this site is investment advice or a personal recommendation, and nothing is an offer or solicitation to transact in any financial instrument. The track record shown is a PAPER (simulated) record: it verifies costs, execution and operations — not edge. Simulated results have inherent limitations and do not represent actual trading. Past performance is not indicative of future results.</p><p class="colophon">ISANA is operated by b33k33p3r · hello@isana.io · <span class="jp-lockup">勇魚</span><span class="seal-slot"><span class="hanko hanko-lg hanko-stick" style="--stamp-rot:-1.18deg" aria-hidden="true">勇</span></span></p><div class="foot-links"><a href="../feed.xml" title="Atom feed" aria-label="Atom feed"><svg viewBox="0 0 16 16" width="15" height="15" role="img" aria-hidden="true"><circle cx="3" cy="13" r="1.7" fill="currentColor"/><path d="M1.5 7.5a7 7 0 0 1 7 7M1.5 2.5a12 12 0 0 1 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a href="https://github.com/b33k33p3r0000/isana_lab" title="Witness repository" aria-label="GitHub — the witness repository"><svg viewBox="0 0 16 16" width="15" height="15" role="img" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a><a href="https://x.com/isana_lab" title="X" aria-label="X profile"><svg viewBox="0 0 24 24" width="14" height="14" role="img" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="../verify.html">Verify</a><a href="../privacy.html">Privacy</a></div></footer>
+</div>
+</body>
+</html>
