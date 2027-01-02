@@ -8,9 +8,11 @@ ISANA is a one-person systematic research lab. It pre-registers its trading hypo
 |---|---|
 | `site/` | The published site, exactly as it is served: the daily gate (`index.html`), The Ledger (`ledger.html`), The Tales (`tales/`), The Graveyard (`graveyard.html`), the machine-readable payloads (`status.json`, `equity.json`, `graveyard.json`), the Atom feed (`feed.xml`) and the hash chain (`chain.jsonl`). |
 | `verify/` | The open-source verifier — one dependency-free Python script that recomputes every hash in `site/chain.jsonl` from the published bytes. Start at [`verify/README.md`](verify/README.md). |
-| `proofs/ots/` | Pre-registration hashes and their OpenTimestamps (`.ots`) proofs — each one a Bitcoin-anchored attestation that a given hash existed at a given time. |
+| `proofs/ots/` | Pre-registration hashes and their OpenTimestamps (`.ots`) proofs — each one a Bitcoin-anchored attestation that a given hash existed at a given time. A file stamped since 2027-01-01 holds two lines: the lab's short identifier of the filing and the full SHA-256 of the pre-registered text. A file stamped before that day holds the short identifier alone, which is the first 48 bits of that hash: enough to name a filing, too short to rule out a second text under the same identifier. |
 
-Everything here is written by an automated daily publish; each push is one day's entry.
+The nine proofs committed on 2026-12-26 belong to no filing: they come from test mints into a throwaway registry, run while the code was under review. The record is append-only, so they stay; since 2027-01-01 a mint outside the lab's own registry stamps nothing.
+
+`site/` and `verify/` are written by an automated daily publish, one push a day; a proof is added when a pre-registration is filed.
 
 ## What the record proves
 

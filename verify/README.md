@@ -58,7 +58,7 @@ Then:
 | Witness | What it timestamps | How to check it yourself |
 |---|---|---|
 | **GitHub Archive** | The push. Public GitHub events are ingested hourly and archived permanently, so the commit that carries a day's chain entry is timestamped by a third party that cannot be asked to forget it. | Query the GH Archive dataset for `PushEvent`s on `b33k33p3r0000/isana_lab`, or read the commit dates in `git log`. |
-| **OpenTimestamps** | Pre-registration hashes, anchored in the Bitcoin blockchain. A `.ots` proof in `proofs/ots/` attests that a hypothesis's hash existed before the data was looked at. | `ots verify proofs/ots/<hash>.txt.ots` with the OpenTimestamps client, or drag-and-drop at opentimestamps.org. |
+| **OpenTimestamps** | Pre-registration hashes, anchored in the Bitcoin blockchain. A `.ots` proof in `proofs/ots/` attests that a hypothesis's hash existed before the data was looked at. Since 2027-01-01 the stamped file also holds the full SHA-256 of the pre-registered text. | `ots verify proofs/ots/<hash>.txt.ots` with the OpenTimestamps client, or drag-and-drop at opentimestamps.org. |
 | **Internet Archive** | The day's `status.json` as served, captured through Save Page Now. | Look up the site URL in the Wayback Machine and compare the captured bytes against this repo's `site/status.json` for that date. |
 
 Each one is independent of the others and none is operated by the lab. That redundancy is the point: any single witness could in principle be argued with; three that would have to agree on a lie could not be arranged after the fact.
